@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>读者注册</title>
+
+    <style>
+        .bookSysAllTop {
+            width: 100%;
+            height: 70px;
+            background-color: gray;
+            position: relative;
+        }
+
+        .bookSysAllTop .bookSysTitleAll {
+            padding-left: 25px;
+            font-size: 3em;
+            color: white;
+            background-color: gray;
+            line-height: 70px;
+            margin: 0;
+        }
+
+        #bookSysAddUserIndex {
+            background-color: rgb(242, 242, 242);
+            width: 660px;
+            height: 310px;
+            margin: 0 auto;
+            border: 1px solid red;
+        }
+
+        .addUserContent p {
+            margin: 25px;
+            margin-left: 120px;
+            line-height: 3em;
+        }
+
+        .addUserContent input {
+            height: 3em;
+            margin-left: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-indent: 2em;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .button-container button {
+            width: 120px;
+            height: 40px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background-color: white;
+        }
+
+        .button-container button:hover {
+            color: red;
+            background-color: #f0f0f0;
+        }
+
+        .back-to-login {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #555;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .back-to-login:hover {
+            background-color: #777;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="item">
+    <div class="bookSysAllTop">
+        <p class="bookSysTitleAll">读者注册页面</p>
+        <a href="/toIndex" class="back-to-login">返回登录</a>
+    </div>
+
+    <div id="bookSysAddUserIndex">
+
+        <div class="addUserContent">
+            <p class="addUserName">新增读者<input type="text" id="addReaderName" value="" placeholder="新增读者账号"></p>
+            <p class="addUserPassword">账号密码<input type="password" id="addReaderPassword"  value="" placeholder="新增读者密码"></p>
+            <p class="addUserPassword">重复密码<input type="password" id="addReaderPasswordRepeat" value="" placeholder="重复读者密码"></p>
+            <div class="button-container">
+                <button id="addReaderBtn">注册读者</button>
+                <a href="/toIndex"><button type="button">返回登录</button></a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+<!--引入 Axios 库-->
+<script src="../../../js/axios.js"></script>
+
+<!--    注册页面的js-->
+    <script src="../../../js/readerAdd.js"></script>
+
+</html>

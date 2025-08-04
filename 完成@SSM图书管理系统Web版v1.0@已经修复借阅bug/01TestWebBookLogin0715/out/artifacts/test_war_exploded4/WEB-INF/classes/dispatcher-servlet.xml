@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/mvc
+                           http://www.springframework.org/schema/mvc/spring-mvc.xsd
+                           http://www.springframework.org/schema/context
+                           http://www.springframework.org/schema/context/spring-context.xsd">
+
+
+<!--    启用注解驱动-->
+    <mvc:annotation-driven />
+
+<!--    组件扫描-->
+    <context:component-scan base-package="com.nantestone" />
+
+    <mvc:interceptors>
+<!--        配置认证拦截器-->
+        <mvc:interceptor>
+            <mvc:mapping path="/user/**" />
+            <mvc:mapping path="/admin/**" />
+            <mvc:exclude-mapping path="/login" />
+            <mvc:exclude-mapping path="/static/**" />
+            <bean class="com.nantestone.interceptor.AuthInterceptor" />
+        </mvc:interceptor>
+
+<!--        可以添加更多拦截器-->
+    </mvc:interceptors>
+
+<!--    配置视图解析器-->
+    <bean  class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+<!--        <property name="prefix" value="/WEB-INF/views/" />-->
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".html" />
+    </bean>
+
+<!--    配置静态资源处理-->
+    <mvc:resources mapping="/css/**" location="/css/" />
+    <mvc:resources mapping="/img/**" location="/img/" />
+    <mvc:resources mapping="/js/**" location="/js/" />
+
+<!--    或使用默认servlet处理静态资源-->
+<!--    略-->
+    <mvc:default-servlet-handler/>
+
+    <mvc:annotation-driven>
+        <mvc:message-converters>
+            <!-- 替换默认的 Jackson 转换器 -->
+            <bean class="com.alibaba.fastjson2.support.spring6.http.converter.FastJsonHttpMessageConverter">
+                <property name="fastJsonConfig">
+                    <bean class="com.alibaba.fastjson2.support.config.FastJsonConfig">
+                        <property name="dateFormat" value="yyyy-MM-dd HH:mm:ss"/>
+                        <property name="charset" value="UTF-8"/>
+                    </bean>
+                </property>
+                <property name="supportedMediaTypes">
+                    <list>
+                        <value>application/json</value>
+                        <value>text/json</value>
+                    </list>
+                </property>
+            </bean>
+        </mvc:message-converters>
+    </mvc:annotation-driven>
+</beans>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title>天元图书管理系统Web版v1.0</title>
+		<link rel="stylesheet" href="../../../css/readerHome.css"/>
+
+
+	</head>
+
+	<body>
+		<div class="home">
+			<div class="top">
+				<span class="homeTitle">天元图书管理系统Web版v1.0</span>
+				<div class="topRight">
+					<span class="accountName">您好,</span><span class="userId">读者</span>
+					<span class="exit"><a href="/toIndex">退出</a></span>
+				</div>
+
+			</div>
+
+
+
+			<div class="left">
+				<div class="menu">
+					<dl>
+						<dt>图书管理<span class="triangle">▼</span></dt>
+						<dd>查询图书</dd>
+					<!-- 	<dd>新增图书</dd>
+						<dd>删除图书</dd>
+						<dd>修改图书</dd> -->
+						<dt>借阅管理<span class="triangle">▼</span></dt>
+						<dd>图书借阅</dd>
+<!--						<dd>图书归还</dd>-->
+						<dd>借阅流水</dd>
+	<!-- 					<dt>用户管理<span class="triangle">▼</span></dt>
+						<dd>查询用户</dd>
+						<dd>删除用户</dd>
+						<dd>增添用户</dd>
+						<dd>查询读者</dd>
+						<dd>删除读者</dd> -->
+					</dl>
+				</div>
+
+
+
+			</div>
+
+
+			<div class="right">
+
+
+				<div id="bookSysSeeImpl" class="bookSysSeeImpl item1 item">
+
+					<div class="bookSysSeeTop">
+						<p class="bookSysTitleSee">查询图书</p>
+					</div>
+
+					<div id="bookSysSeeIndex">
+
+						<div class="search">
+							<input type="text" id="search-input" value="" placeholder="      输入书名模糊查找" />
+							<button id="searchBtn">搜索</button>
+						</div>
+						<div class="pagination-info" id="pageInfo"></div>
+
+
+						<div class="book-table">
+							<table class="bookSysSeeTable">
+								<tr>
+									<th>图书编号</th>
+									<th>图书名称</th>
+									<th>图书作者</th>
+									<th>图书价格</th>
+									<th>图书数量</th>
+									<th>图书类型</th>
+								</tr>
+								<tbody id="bookList"></tbody>
+							</table>
+						</div>
+
+						<!--						// -->
+						<div class="pagination" id="pagination">
+							<!-- 分页按钮将通过JS动态生成 -->
+						</div>
+
+
+
+					</div><!--bookSysSeeIndex END -->
+
+
+
+				</div><!--bookSysSeeImpl  END -->
+
+				<!--新增图书 -->
+
+				<!--删除图书页面 -->
+
+
+
+				<!-- 修改图书 -->
+
+
+
+				<!--借阅图书功能页面 -->
+				<div class="item">
+
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">借阅图书</p>
+					</div>
+
+					<div class="bookSysLendIndex">
+
+						<div class="LendFind">
+
+							<p>ID查询<input type="text" id="lendFindById" value="" placeholder="要借阅的图书ID"><button>查询图书</button></p>
+
+						</div>
+
+						<div class="lendContent">
+
+							<p class="lendBookName">借阅图书名称<input type="text" value="" placeholder="要借阅的图书名称"></p>
+							<p class="lendBookAuthor">借阅图书作者<input type="text" value="" placeholder="要借阅的图书作者"></p>
+							<p class="lendBookPrice">借阅图书价格<input type="text" value="" placeholder="要借阅的图书价格"></p>
+							<p class="lendBookAmount">借阅图书数量<input type="text" value="" placeholder="要借阅的图书数量"></p>
+							<p class="lendBookType">借阅图书类型<input type="text" value="" placeholder="要借阅的图书类型"></p>
+							<p class="lendReaderName">借阅者姓名&nbsp;&nbsp;&nbsp;<input type="text" value="" placeholder="要借阅的姓名"></p>
+							<p class="lendPhone">借阅者手机号<input type="text" value="" placeholder="要借阅的手机号"></p>
+							<p class="lendMoney">借阅者押金&nbsp;&nbsp;&nbsp;<input type="text" value="" placeholder="要借阅的押金"></p>
+							<p class="lendTime">借阅者时间&nbsp;&nbsp;&nbsp;<input type="text" value="" placeholder="要借阅的时间"></p>
+							<span class="lendBook"><button>借阅</button></span>
+
+
+						</div>
+
+
+					</div>
+
+				</div>
+
+
+				<!-- 图书归还页面 -->
+<!--				<div class="item" id="returnBookMoudleR">-->
+
+<!--						<div class="bookSysAllTop">-->
+<!--							<p class="bookSysTitleAll">归还图书</p>-->
+<!--						</div>-->
+
+<!--					<div class="bookSysLendIndex">-->
+
+<!--						<div class="returnFind">-->
+
+<!--							<p>模糊查询<input type="text" id="searchReturnIdR" value="" placeholder="输入借阅流水ID"><button id="searchReturnBtnR">查询借阅图书</button></p>-->
+
+<!--						</div>-->
+
+<!--						<div class="returnContent">-->
+
+<!--							<p class="returnBookName">归还图书名称<input type="text" id="returnBookNameR" value="" placeholder="要归还的图书名称"></p>-->
+<!--							<p class="returnBookAuthor">归还图书作者<input type="text" id="returnBookAuthorR" value="" placeholder="要归还的图书作者"></p>-->
+<!--							<p class="returnBookPrice">归还图书价格<input type="text" id="returnBookPriceR" value="" placeholder="要归还的图书价格"></p>-->
+<!--							<p class="returnBookAmount">归还图书数量<input type="text" id="returnBookAmountR" value="" placeholder="要归还的图书数量"></p>-->
+<!--							<p class="returnBookType">归还图书类型<input type="text" id="returnBookTypeR" value="" placeholder="要归还的图书类型"></p>-->
+<!--							<p class="returnReaderName">归还者姓名&nbsp;&nbsp;&nbsp;<input type="text" id="returnReaderNameR" value="" placeholder="要归还的姓名"></p>-->
+<!--							<p class="returnPhone">归还者手机号<input type="text" id="returnPhoneR" value="" placeholder="要归还的手机号"></p>-->
+<!--							<p class="returnMoney">归还者押金&nbsp;&nbsp;&nbsp;<input type="text" id="returnMoneyR" value="" placeholder="要归还的押金"></p>-->
+<!--							<p class="returnTime">归还者时间&nbsp;&nbsp;&nbsp;<input type="text" id="returnTimeR" value="" placeholder="要归还的时间"></p>-->
+<!--							<span class="returnBook"><button id="confirmReturnBtnR">归还图书</button></span>-->
+
+
+<!--						</div>-->
+
+<!--					</div>-->
+
+
+<!--				</div>-->
+
+
+
+				<!--图书流水功能页面 -->
+				<div class="item" id="borrowRecordsModuleR">
+
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">借阅流水</p>
+					</div>
+
+					<div id="bookSysLendWaterIndex">
+
+						<div class="searchLendWater">
+							<input type="text" id="searchBorrowInputR" value="" placeholder="      输入书名模糊查找" />
+							<button id="searchBorrowBtnR">搜索</button>
+						</div>
+						<div class="pagination-info" id="pageInfo2BorrowR"></div>
+						<table class="bookSysLendTable">
+							<tr>
+								<th>借阅编号</th>
+								<th>图书名称</th>
+								<th>借阅者名</th>
+								<th>手机号码</th>
+								<th>借阅押金</th>
+								<th>借阅时间</th>
+<!--								<td>操作</td>-->
+							</tr>
+
+							<tbody id="borrowRecordsBodyR">
+
+							</tbody>
+						</table>
+
+
+
+						<div class="pagination" id="pagination3BorrowR">
+<!--							分页按钮将通过JS动态生成-->
+						</div>
+
+
+					</div><!--bookSysSeeIndex END -->
+
+
+				</div>
+
+
+				<!--查询用户页面 -->
+
+
+
+				<!--删除用户 -->
+
+
+
+				<!--此处为新增用户页面，注册用户页面 -->
+
+
+
+				<!--查询读者页面 -->
+
+
+
+				<!--以下为删除读者页面 -->
+
+
+
+
+
+			</div>
+		</div>
+
+		<!-- //#bookSysSeeImpl > div.bookSysSeeIndex > table > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(1) -->
+
+
+
+	</body>
+	<script src="../../../js/axios.js"></script>
+<!--	以下是查询图书的js-->
+	<script src="../../../js/readerHomeFindBook.js"></script>
+	<!--	以下是读者端借阅系统的js-->
+	<script src="../../../js/readerHomeLend.js"></script>
+
+	<script>
+		var add = document.querySelectorAll(".menu dl dd");
+		var aitem = document.querySelectorAll(".right .item");
+		const dl = document.querySelector('.menu dl');
+		const dts = dl.querySelectorAll('.menu dt');
+		const triangles = document.querySelectorAll(".triangle");
+
+		// 给dd元素添加点击事件，点击后切换对应content-item元素的显示状态
+		var index = 0;
+
+		for (var i = 0; i < add.length; i++) {
+			add[i].index = i;
+			add[i].onclick = function() {
+				add[index].className = "";
+				aitem[index].style.display = "none";
+				this.className = "active";
+				aitem[this.index].style.display = "block";
+				index = this.index;
+			}
+		}
+
+		// 将dl中的dd元素按照dt分组
+		const groups = [];
+		let currentGroup = [];
+		for (const child of dl.children) {
+			if (child.tagName === 'DT') {
+				if (currentGroup.length > 0) {
+					groups.push(currentGroup);
+				}
+				currentGroup = [];
+			} else {
+				currentGroup.push(child);
+			}
+		}
+		if (currentGroup.length > 0) {
+			groups.push(currentGroup);
+		}
+		//console.log(groups);
+
+		// 默认dd元素隐藏
+		for (var i = 0; i < groups.length; i++) {
+			// for (var j = 0; j < groups[i].length; j++) {
+			//   groups[i][j].style.display = "none";
+			// }
+			groups[i].forEach(function(dd) {
+				dd.style.display = "none";
+			})
+		}
+
+		// 给dt元素添加点击事件，点击后切换对应dd元素的显示状态
+		for (var i = 0; i < dts.length; i++) {
+			dts[i].index = i;
+			dts[i].onclick = function() {
+				for (var j = 0; j < groups[this.index].length; j++) {
+					if (groups[this.index][j].style.display == "none") {
+						groups[this.index][j].style.display = "block";
+						triangles[this.index].innerHTML = "▲";
+					} else {
+						groups[this.index][j].style.display = "none";
+						triangles[this.index].innerHTML = "▼";
+					}
+				}
+
+			}
+		}
+
+
+
+
+		const reset = document.querySelector(".submitBook button:nth-child(1)");
+		const oinputs = document.querySelectorAll(".addContent input");
+
+		reset.onclick = function() {
+			for (let i = 0; i < oinputs.length; i++) {
+				oinputs[i].value = "";
+			}
+		}
+	</script>
+
+
+</html>

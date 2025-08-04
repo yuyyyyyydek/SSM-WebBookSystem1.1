@@ -1,0 +1,1195 @@
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+.home {
+    height: 100%;
+    width: 100%;
+}
+
+.top {
+    height: 2em;
+    width: 100%;
+    background-color: black;
+
+}
+
+.homeTitle {
+    color: white;
+    line-height: 2em;
+}
+
+.topRight {
+    float: right;
+}
+
+.accountName {
+    margin-right: 10px;
+    color: white;
+}
+
+.exit a {
+    margin-right: 15px;
+    color: gray;
+    line-height: 2em;
+    text-decoration: none;
+}
+
+.exit a:hover {
+    color: white;
+}
+
+.userId {
+    color: white;
+    margin-right: 68px;
+}
+
+.left {
+    float: left;
+    height: calc(100% - 2em);
+    width: 209px;
+    background-color: gray;
+    border-right: 3px solid white;
+    overflow: auto;
+}
+
+.right {
+    float: right;
+    height: calc(100% - 2em);
+    width: calc(100% - 212px);
+    background-color: rgb(167, 202, 221);
+}
+
+/*以下是天元粘过来的 */
+.menu dl dt {
+    height: 1.8em;
+    margin-left: 20px;
+
+    font-size: 1.6em;
+    line-height: 1.8em;
+    cursor: pointer;
+}
+
+.menu dl dt:hover {
+    color: red;
+}
+
+.menu dl dd {
+    height: 1.8em;
+    width: calc(100% - 3px);
+    background-color: black;
+    color: rgb(191, 192, 194);
+
+    font-size: 1.6em;
+    line-height: 1.8em;
+    cursor: pointer;
+    padding-left: 20px;
+
+}
+
+.menu dl dd:hover,
+.menu dl dt:hover {
+    cursor: pointer;
+}
+
+.menu dl dd:hover {
+    color: gray;
+;
+}
+
+.item {
+    height: 100%;
+}
+
+.menu .active {
+    color: white;
+    background-color: rgb(0, 150, 136);
+}
+
+.right .item {
+    display: none;
+    overflow: auto;
+}
+
+.right .active {
+    display: block;
+}
+
+/* 以上是天元粘过来的 */
+
+.triangle {
+    float: right;
+    margin-right: 20px;
+}
+
+/*//以下是查询页面的CSS*/
+  .bookSysSeeTop {
+      width: 100%;
+      height: 70px;
+      backgournd-color: gray;
+
+  }
+
+.bookSysSeeTop .bookSysTitleSee {
+    padding-left: 25px;
+    font-size: 3em;
+    color: white;
+    background-color: gray;
+}
+
+
+.search {
+    width: 100%;
+    height: 60px;
+
+}
+/*图书查询文本框*/
+.search input {
+    /*新加*/
+    border-radius: 7px;
+    text-indent: 2em;
+    width: 270px;
+    height: 45px;
+    border: 1px gray solid;
+    margin-top: 7.5px;
+    margin-left: 10px;
+}
+
+.search button {
+    width: 80px;
+    height: 45px;
+    margin-top: 9px;
+    border-radius: 7.5px;
+;
+}
+
+.search button:hover {
+    color: red;
+    cursor: pointer;
+    border: 1px solid red;
+}
+
+/*// 以下为表格格式内容*/
+
+
+   .bookSysSeeIndex .bookSysSeeTable th,
+   td {
+       border: 1px solid #ddd;
+       padding: 8px;
+       text-align: center;
+   }
+
+th {
+    background-color: #f2f2f2;
+}
+
+.bookDelete {
+    width: 40px;
+    height: 24px;
+    margin-right: 5px;
+    color: white;
+    background-color: red;
+}
+
+.bookEdit {
+    width: 40px;
+    height: 24px;
+    margin-left: 5px;
+    color: white;
+    background-color: rgb(0, 150, 136);
+}
+
+.bookDelete:hover,
+.bookEdit:hover {
+    color: black;
+    cursor: pointer;
+}
+
+.pagination {
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    width: 65%;
+
+}
+
+.goto_page {
+    width: 100px;
+}
+
+.pageFont {
+    font-size: 20px;
+}
+
+/* 以下的是背景表格样式 */
+
+
+#bookSysSeeIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 1000px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+#bookSysSeeIndex .bookSysSeeTable {
+    background-color: rgb(242, 242, 242);
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+#bookSysSeeIndex .bookSysSeeTable th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+/* 新增图书页面 */
+.bookSysAddTop {
+    width: 100%;
+    height: 70px;
+    backgournd-color: gray;
+
+}
+
+.bookSysAddTop .bookSysTitleAdd {
+    padding-left: 25px;
+    font-size: 3em;
+    color: white;
+    background-color: gray;
+}
+
+.bookSysAddIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    height: 550px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+.addTitle {
+    font-size: 1.8em;
+    padding-left: 20px;
+    margin-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid gray;
+}
+
+/* 新增图书信息的内容部分 */
+
+.addContent p {
+    margin: 25px;
+    margin-left: 120px;
+    line-height: 3em;
+}
+
+.addContent input {
+    height: 3em;
+    margin-left: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-indent: 2em;
+}
+
+.submitBook {
+    margin: 0 auto;
+    width: 300px;
+    display: block;
+}
+
+.submitBook button {
+    margin-left: 20px;
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.submitBook button:nth-child(2) {
+    background-color: rgb(44, 109, 160);
+    color: white;
+}
+
+.submitBook button:nth-child(2):hover {
+    color: red;
+}
+
+/* 删除图书页面 */
+.bookSysDeleteTop {
+    width: 100%;
+    height: 70px;
+    backgournd-color: gray;
+
+}
+
+.bookSysDeleteTop .bookSysTitleDelete {
+    padding-left: 25px;
+    font-size: 3em;
+    color: white;
+    background-color: gray;
+}
+
+/* 以下是删除图书页面的CSS */
+.bookSysDeleteIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    height: 550px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+.deleteFind {
+    border-bottom: 2px solid gray;
+    padding-bottom: 20px;
+}
+
+.deleteFind p {
+    margin-top: 20px;
+    margin-left: 20px;
+    font-size: 1.4em;
+    color: gray;
+}
+
+.deleteFind input {
+    position: relative;
+    top: -3px;
+    text-indent: 2em;
+    height: 30px;
+    width: 150px;
+    border-radius: 7px;
+    margin-left: 20px;
+    border: 1px solid gray;
+    transition: width 0.3s ease;
+}
+
+.deleteFind input:focus {
+    width: 200px;
+}
+
+.deleteFind button {
+    margin-left: 20px;
+    width: 120px;
+    height: 35px;
+}
+
+
+.deleteContent p {
+    margin: 25px;
+    margin-left: 120px;
+    line-height: 3em;
+}
+
+.deleteContent input {
+    height: 3em;
+    margin-left: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-indent: 2em;
+}
+
+.deleteBook {
+    margin: 0 auto;
+    width: 120px;
+    display: block;
+}
+
+.deleteBook button {
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+.deleteBook button:hover{
+    color:red;
+}
+/* 以下是删除页面 */
+.bookSysUpdateTop {
+    width: 100%;
+    height: 70px;
+    backgournd-color: gray;
+
+}
+
+.bookSysUpdateTop .bookSysTitleUpdate {
+    padding-left: 25px;
+    font-size: 3em;
+    color: white;
+    background-color: gray;
+}
+
+/* 以下是删除页面的复制内容需要改名称: */
+.bookSysUpdateIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    height: 550px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+.updateFind {
+    border-bottom: 2px solid gray;
+    padding-bottom: 20px;
+}
+
+.updateFind p {
+    margin-top: 20px;
+    margin-left: 20px;
+    font-size: 1.4em;
+    color: gray;
+}
+
+.updateFind input {
+    position: relative;
+    top: -3px;
+    text-indent: 2em;
+    height: 30px;
+    width: 150px;
+    border-radius: 7px;
+    margin-left: 20px;
+    border: 1px solid gray;
+    transition: width 0.3s ease;
+}
+
+.updateFind input:focus {
+    width: 200px;
+}
+
+.updateFind button {
+    margin-left: 20px;
+    width: 120px;
+    height: 35px;
+}
+
+
+.updateContent p {
+    margin: 25px;
+    margin-left: 120px;
+    line-height: 3em;
+}
+
+.updateContent input {
+    height: 3em;
+    margin-left: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-indent: 2em;
+}
+
+.updateBook {
+    margin: 0 auto;
+    width: 120px;
+    display: block;
+}
+
+.updateBook button {
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+.updateBook button:hover{
+    color:red;
+}
+
+/* 以下是借阅图书功能 */
+.bookSysAllTop {
+    width: 100%;
+    height: 70px;
+    backgournd-color: gray;
+
+}
+
+.bookSysAllTop .bookSysTitleAll {
+    padding-left: 25px;
+    font-size: 3em;
+    color: white;
+    background-color: gray;
+}
+
+
+.bookSysLendIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    height: 610px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+.LendFind{
+    border-bottom: 2px solid gray;
+    padding-bottom: 20px;
+}
+/* 以下是复制过来的,记住改名字名称 */
+.LendFind p {
+    margin-top: 20px;
+    margin-left: 20px;
+    font-size: 1.4em;
+    color: gray;
+}
+
+.LendFind input {
+    position: relative;
+    top: -3px;
+    text-indent: 2em;
+    height: 30px;
+    width: 150px;
+    border-radius: 7px;
+    margin-left: 20px;
+    border: 1px solid gray;
+    transition: width 0.3s ease;
+}
+
+.LendFind input:focus {
+    width: 200px;
+}
+
+.LendFind button {
+    margin-left: 20px;
+    width: 120px;
+    height: 35px;
+}
+/* 以下是借阅功能的表格式设置 */
+.lendContent{
+    font-size:1.2em;
+}
+.lendContent p{
+    margin-top:20px;
+    margin-left:80px;
+}
+.lendContent p input{
+    margin-left:2em;
+    width:200px;
+    height:1.8em;
+    border-radius: 4px;
+    text-indent:2em;
+}
+
+.lendBook {
+    margin: 0 auto;
+    width: 120px;
+    display: block;
+}
+
+.lendBook button {
+    margin-top:20px;
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+.lendBook button:hover{
+    color:red;
+}
+.lendReaderName{
+    padding-top:15px;
+    border-top:1px solid gray;
+}
+
+.bookSysLendIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    height: 610px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+
+/* 以下是复制过来的,记住改名称 */
+
+
+.returnFind{
+    border-bottom: 2px solid gray;
+    padding-bottom: 20px;
+}
+
+.returnFind p {
+    margin-top: 20px;
+    margin-left: 20px;
+    font-size: 1.4em;
+    color: gray;
+}
+
+.returnFind input {
+    position: relative;
+    top: -3px;
+    text-indent: 2em;
+    height: 30px;
+    width: 180px;
+    border-radius: 7px;
+    margin-left: 20px;
+    border: 1px solid gray;
+    transition: width 0.3s ease;
+}
+
+.returnFind input:focus {
+    width: 200px;
+}
+
+.returnFind button {
+    margin-left: 20px;
+    width: 120px;
+    height: 35px;
+}
+
+/* 以下是借阅归还图书的表单格式,复制过来的,记住改名字 */
+
+.returnContent{
+    font-size:1.2em;
+}
+.returnContent p{
+    margin-top:20px;
+    margin-left:80px;
+}
+.returnContent p input{
+    margin-left:2em;
+    width:200px;
+    height:1.8em;
+    border-radius: 4px;
+    text-indent:2em;
+}
+
+.returnBook {
+    margin: 0 auto;
+    width: 120px;
+    display: block;
+}
+
+.returnBook button {
+    margin-top:20px;
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+.returnBook button:hover{
+    color:red;
+}
+/* 以下为复制内容,查询功能的组件格式,上面的部分 */
+
+.searchLendWater {
+    width: 100%;
+    height: 60px;
+
+}
+/*以下附近是借阅流水部分*/
+.searchLendWater input {
+    /*新加*/
+    text-indent: 2em;
+    border-radius: 7px;
+    width: 270px;
+    height: 45px;
+    border: 1px gray solid;
+    margin-top: 7.5px;
+    margin-left: 10px;
+}
+
+.searchLendWater button {
+    width: 80px;
+    height: 45px;
+    margin-top: 9px;
+    border-radius: 7.5px;
+;
+}
+
+.searchLendWater button:hover {
+    color: red;
+    cursor: pointer;
+    border: 1px solid red;
+}
+
+
+#bookSysLendWaterIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 1000px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+/* 以下为复制内容,查询功能的表格模型,内容的部分 */
+
+.bookSysLendWaterIndex .bookSysLendTable th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+
+
+
+.paginationReturn {
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    width: 65%;
+
+}
+
+.goto_pageReturn {
+    width: 100px;
+}
+
+.pageFontReturn {
+    font-size: 20px;
+}
+
+/* 以下的是背景表格样式 */
+
+
+
+
+
+
+/* 以下重新复制 */
+/* 以下的是背景表格样式 */
+
+
+#bookSysLendWaterIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 1000px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+#bookSysLendWaterIndex .bookSysLendTable {
+    background-color: rgb(242, 242, 242);
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+#bookSysLendWaterIndex .bookSysLendTable th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+/* 以下为查询用户,复制过来的代码,记得改名字 */
+/* 以下为复制内容,查询功能的组件格式,上面的部分 */
+
+.searchUserSee {
+    width: 100%;
+    height: 60px;
+
+}
+
+.searchUserSee input {
+    /*新加*/
+    text-indent: 2em;
+    border-radius: 7px;
+    width: 270px;
+    height: 45px;
+    border: 1px gray solid;
+    margin-top: 7.5px;
+    margin-left: 10px;
+}
+
+.searchUserSee button {
+    width: 80px;
+    height: 45px;
+    margin-top: 9px;
+    border-radius: 7.5px;
+;
+}
+
+.searchUserSee button:hover {
+    color: red;
+    cursor: pointer;
+    border: 1px solid red;
+}
+
+
+/* 以下重新复制 */
+/* 以下的是背景表格样式 */
+
+
+#bookSysFindUserIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 1000px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+#bookSysFindUserIndex .bookSysSeeUserTable {
+    background-color: rgb(242, 242, 242);
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+#bookSysFindUserIndex .bookSysSeeUserTable th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+/* 以下是查询用户的列表分页内容,复制过来的,记得换名字 */
+.paginationSeeUser {
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    width: 65%;
+
+}
+
+.goto_pageSeeUser {
+    width: 100px;
+}
+
+.pageFontSeeUser {
+    font-size: 20px;
+}
+
+/* 以下为删除用户搜索栏设置,复制过来的代码,记得修改名称 */
+.searchUserDelete {
+    width: 100%;
+    height: 60px;
+
+}
+
+.searchUserDelete input {
+    /*新加*/
+    text-indent: 2em;
+    border-radius: 7px;
+    width: 270px;
+    height: 45px;
+    border: 1px gray solid;
+    margin-top: 7.5px;
+    margin-left: 10px;
+}
+
+.searchUserDelete button {
+    width: 80px;
+    height: 45px;
+    margin-top: 9px;
+    border-radius: 7.5px;
+;
+}
+
+.searchUserDelete button:hover {
+    color: red;
+    cursor: pointer;
+    border: 1px solid red;
+}
+
+/* 以下重新复制 */
+/* 以下的是背景表格样式 */
+
+
+#bookSysDeleteUserIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 1000px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+#bookSysDeleteUserIndex .bookSysDeleteUserTable {
+    background-color: rgb(242, 242, 242);
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+#bookSysDeleteUserIndex .bookSysDeleteUserTable th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.deleteUser {
+    margin: 0 auto;
+    width: 120px;
+    display: block;
+}
+
+.deleteUser button {
+    margin-top:15px;
+    margin-bottom:15px;
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+.deleteUser button:hover{
+    color:red;
+}
+
+#bookSysAddUserIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    height: 310px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+.addUserContent{
+
+}
+
+
+.addUserContent p {
+    margin: 25px;
+    margin-left: 120px;
+    line-height: 3em;
+}
+
+.addUserContent input {
+    height: 3em;
+    margin-left: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-indent: 2em;
+}
+
+.addUser {
+    margin: 0 auto;
+    width: 130px;
+    display: block;
+}
+
+.addUser button {
+    margin-left: 20px;
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+.addUser button:hover{
+    color:red;
+}
+/* 以下是查询读者页面CSS */
+
+#bookSysFindReaderIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+/* 以下是复制代码,记得修改名字 */
+.searchReader input {
+    /*新加*/
+    text-indent: 2em;
+    border-radius: 7px;
+    width: 270px;
+    height: 45px;
+    border: 1px gray solid;
+    margin-top: 7.5px;
+    margin-left: 10px;
+}
+
+.searchReader button {
+    width: 80px;
+    height: 45px;
+    margin-top: 9px;
+    border-radius: 7.5px;
+;
+}
+
+.searchReader button:hover {
+    color: red;
+    cursor: pointer;
+    border: 1px solid red;
+}
+
+/* 以下重新复制 */
+/* 以下的是背景表格样式 */
+
+
+
+#bookSysFindReaderIndex .bookSysFindReaderTable {
+    background-color: rgb(242, 242, 242);
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+#bookSysFindReaderIndex .bookSysFindReaderTable th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+/* 以下是查询用户的列表分页内容,复制过来的,记得换名字 */
+.paginationSeeReader {
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    width: 65%;
+
+}
+
+.goto_pageSeeReader {
+    width: 100px;
+}
+
+.pageFontSeeReader {
+    font-size: 20px;
+}
+
+/* 以下为删除读者搜索栏设置,复制过来的代码,记得修改名称 */
+.searchReaderDelete {
+    width: 100%;
+    height: 60px;
+
+}
+
+.searchReaderDelete input {
+    /*新加*/
+    text-indent: 2em;
+    border-radius: 7px;
+    width: 270px;
+    height: 45px;
+    border: 1px gray solid;
+    margin-top: 7.5px;
+    margin-left: 10px;
+}
+
+.searchReaderDelete button {
+    width: 80px;
+    height: 45px;
+    margin-top: 9px;
+    border-radius: 7.5px;
+;
+}
+
+.searchReaderDelete button:hover {
+    color: red;
+    cursor: pointer;
+    border: 1px solid red;
+}
+/* 以上为复制的内容 */
+#bookSysDeleteReaderIndex {
+    background-color: rgb(242, 242, 242);
+    /* background-color:red; */
+    width: 660px;
+    margin: 0 auto;
+    border: 1px solid red;
+}
+
+#bookSysDeleteReaderIndex .bookSysDeleteReaderTable {
+    background-color: rgb(242, 242, 242);
+    width: 100%;
+    border-collapse: collapse;
+
+}
+
+#bookSysDeleteReaderIndex .bookSysDeleteReaderTable th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+/* 以下为复制的代码记得改名字,为删除读者按钮的格式样貌 */
+.deleteReader {
+    margin: 0 auto;
+    width: 120px;
+    display: block;
+}
+
+.deleteReader button {
+    margin-top:15px;
+    margin-bottom:15px;
+    width: 120px;
+    height: 40px;
+    cursor: pointer;
+}
+.deleteReader button:hover{
+    color:red;
+}
+
+/*添加高亮动画效果,修改按钮*/
+/* 添加高亮动画效果 */
+/*@keyframes highlight {*/
+/*	0% { box-shadow: 0 0 10px #009688; }*/
+/*	100% { box-shadow: none; }*/
+/*}*/
+
+/*.highlight {*/
+/*	animation: highlight 2s;*/
+/*}*/
+
+/* 修改模块样式 */
+#updateBookModule {
+    transition: all 0.3s ease;
+}
+
+/*分割线*/
+/* 添加高亮动画效果 */
+@keyframes highlight {
+    0% { box-shadow: 0 0 10px #009688; }
+    100% { box-shadow: none; }
+}
+
+.highlight {
+    animation: highlight 2s;
+}
+
+/* 加载动画和提示样式 */
+.spinner-border {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+    to { transform: rotate(360deg); }
+}
+
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px;
+    border-radius: 4px;
+    z-index: 1000;
+    max-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+

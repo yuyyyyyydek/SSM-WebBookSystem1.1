@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title>天元图书管理系统Web版v1.0</title>
+		<link rel="stylesheet" href="../../../css/home.css"/>
+		<link rel="stylesheet" href="../../../css/home2lenderSearchPage.css"/>
+
+	</head>
+
+	<body>
+	<!--		以下是用于显示登录账号-->
+
+		<div class="home">
+			<div class="top">
+				<span class="homeTitle">天元图书管理系统Web版v1.0</span>
+				<div class="topRight">
+					<span class="accountName">您好,</span><span class="userId" id="displayUsername">用户</span>
+					<span class="exit"><a href="/toIndex">退出</a></span>
+				</div>
+
+			</div>
+
+
+
+			<div class="left">
+				<div class="menu">
+					<dl>
+						<dt>图书管理<span class="triangle">▼</span></dt>
+						<dd>查询图书</dd>
+						<dd>新增图书</dd>
+						<dd>删除图书</dd>
+						<dd>修改图书</dd>
+						<dt>借阅管理<span class="triangle">▼</span></dt>
+						<dd>图书借阅</dd>
+						<dd>图书归还</dd>
+						<dd>借阅流水</dd>
+						<dt>用户管理<span class="triangle">▼</span></dt>
+						<dd>查询用户</dd>
+						<dd>删除用户</dd>
+						<dd>增添用户</dd>
+						<dd>查询读者</dd>
+						<dd>删除读者</dd>
+					</dl>
+				</div>
+
+
+
+			</div>
+
+
+			<div class="right">
+
+				<div id="bookSysSeeImpl" class="bookSysSeeImpl item1 item">
+
+					<div class="bookSysSeeTop">
+						<p class="bookSysTitleSee">查询图书</p>
+					</div>
+
+					<div id="bookSysSeeIndex">
+
+						<div class="search">
+							<input type="text" id="search-input" value="" placeholder="      输入书名模糊查找" />
+							<button id="searchBtn">搜索</button>
+						</div>
+						<div class="pagination-info" id="pageInfo"></div>
+
+
+						  <div class="book-table">
+								<table class="bookSysSeeTable">
+									<tr>
+										<th>图书编号</th>
+										<th>图书名称</th>
+										<th>图书作者</th>
+										<th>图书价格</th>
+										<th>图书数量</th>
+										<th>图书类型</th>
+										<td>操作</td>
+									</tr>
+
+									<tbody  id="bookList">
+
+
+									</tbody>
+								</table>
+						  </div>
+
+<!--						// -->
+						<div class="pagination" id="pagination">
+							<!-- 分页按钮将通过JS动态生成 -->
+						</div>
+
+
+					</div><!--bookSysSeeIndex END -->
+
+
+
+				</div><!--bookSysSeeImpl  END -->
+
+				<!--新增图书 -->
+				<div class="bookSysAddImpl item2 item">
+
+
+					<div class="bookSysAddTop">
+						<p class="bookSysTitleAdd">增添图书</p>
+					</div>
+
+					<div class="bookSysAddIndex">
+						<div class="addTitle">
+							<p>添加新图书</p>
+						</div>
+						<div class="addContent">
+							<p class="addBookName">图书名称<input type="text" id="addBookName" value="" placeholder="新增图书名称"></p>
+							<p class="addBookAuthor">图书作者<input type="text" id="addBookAuthor" value="" placeholder="新增图书作者"></p>
+							<p class="addBookPrice">图书价格<input type="number" id="addBookPrice" value="" placeholder="新增图书价格"></p>
+							<p class="addBookAmount">图书数量<input type="number" id="addBookAmount" value="" placeholder="新增图书数量"></p>
+							<p class="addBookType">图书类型<input type="text" id="addBookType" value="" placeholder="新增图书类型"></p>
+							<span class="submitBook"><button id="resetAddForm">重置</button><button id="submitAddBook">添加</button></span>
+						</div>
+					</div>
+
+
+				</div>
+				<!--删除图书页面 -->
+				<div class="item">
+
+					<div class="bookSysDeleteTop">
+						<p class="bookSysTitleDelete">删除图书</p>
+					</div>
+
+					<div class="bookSysDeleteIndex">
+
+						<div class="deleteFind">
+
+							<p>ID查询<input type="text" id="deleteBookId" value="" placeholder="要删除的图书ID">
+								<button id="searchBookToDelete">查询图书</button></p>
+
+						</div>
+
+						<div class="deleteContent">
+
+							<p class="deleteBookName">图书名称<input type="text" id="deleteBookName" value="" placeholder="要删除的图书名称"></p>
+							<p class="deleteBookAuthor">图书作者<input type="text" id="deleteBookAuthor" value="" placeholder="要删除的图书作者"></p>
+							<p class="deleteBookPrice">图书价格<input type="number" id="deleteBookPrice" value="" placeholder="要删除的图书价格"></p>
+							<p class="deleteBookAmount">图书数量<input type="number" id="deleteBookAmount" value="" placeholder="要删除的图书数量"></p>
+							<p class="deleteBookType">图书类型<input type="text" id="deleteBookType" value="" placeholder="要删除的图书类型"></p>
+							<span class="deleteBook"><button id="confirmDeleteBtn">删除</button></span>
+
+
+						</div>
+
+					</div>
+
+				</div>
+
+
+				<!-- 修改图书 -->
+				<div class="item" id="updateBookModule">
+
+					<div class="bookSysUpdateTop" id="updateModuleHeader">
+						<p class="bookSysTitleUpdate">修改图书</p>
+					</div>
+
+					<div class="bookSysUpdateIndex" id="updateForm">
+
+						<div class="updateFind">
+
+							<p>ID查询<input type="text" id="updateBookId" value="" placeholder="要修改的图书ID"><button id="searchBookBtnAndUpdate">查询图书</button></p>
+
+						</div>
+
+						<div class="updateContent">
+							<p class="updateBookName">图书名称<input type="text" id="updateBookName"  placeholder="要修改的图书名称" required></p>
+							<p class="updateBookAuthor">图书作者<input type="text" id="updateBookAuthor"  placeholder="要修改的图书作者" required></p>
+							<p class="updateBookPrice">图书价格<input type="number" id="updateBookPrice" min="0" step="0.01"  placeholder="要修改的图书价格" required></p>
+							<p class="updateBookAmount">图书数量<input type="number" id="updateBookAmount" min="0" step="1"  placeholder="要修改的图书数量" required></p>
+							<p class="updateBookType">图书类型<input type="text" id="updateBookType" placeholder="要修改的图书类型" required></p>
+							<span class="updateBook"><button id="submitUpdateBtn">修改</button></span>
+
+
+						</div>
+
+					</div>
+				</div>
+
+
+				<!--借阅图书功能页面 -->
+				<div class="item">
+				
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">借阅图书</p>
+					</div>
+					
+					<div class="bookSysLendIndex">
+						
+						<div class="LendFind">
+						
+							<p>ID查询<input type="text" id="lendFindById" value="" placeholder="要借阅的图书ID"><button>查询图书</button></p>
+						
+						</div>
+						
+						<div class="lendContent">
+						
+							<p class="lendBookName">借阅图书名称<input type="text" value="" placeholder="要借阅的图书名称" readonly></p>
+							<p class="lendBookAuthor">借阅图书作者<input type="text" value="" placeholder="要借阅的图书作者" readonly></p>
+							<p class="lendBookPrice">借阅图书价格<input type="text" value="" placeholder="要借阅的图书价格" readonly></p>
+							<p class="lendBookAmount">借阅图书数量<input type="text" value="" placeholder="要借阅的图书数量" readonly></p>
+							<p class="lendBookType">借阅图书类型<input type="text" value="" placeholder="要借阅的图书类型" readonly></p>
+							<p class="lendReaderName">借阅者姓名&nbsp;&nbsp;&nbsp;<input type="text" value="" placeholder="借阅者的姓名"></p>
+							<p class="lendPhone">借阅者手机号<input type="text" value="" placeholder="借阅者的手机号"></p>
+							<p class="lendMoney">借阅者押金&nbsp;&nbsp;&nbsp;<input type="text" value="" placeholder="借阅图书的押金"></p>
+							<p class="lendTime">借阅者时间&nbsp;&nbsp;&nbsp;<input type="text" value="" placeholder="借阅的时间"></p>
+							<span class="lendBook"><button>借阅</button></span>
+						
+						
+						</div>
+						
+						
+					</div>
+				
+				</div>
+				
+				
+				<!-- 图书归还页面 -->
+				<div class="item" id="returnBookModule">
+				
+						<div class="bookSysAllTop">
+							<p class="bookSysTitleAll">归还图书</p>
+						</div>
+				
+					<div class="bookSysLendIndex">
+							
+						<div class="returnFind">
+						
+							<p>借阅记录ID查询<input type="text" id="searchReturnId" value="" placeholder="输入借阅流水ID"><button id="searchReturnBtn">查询借阅记录ID</button></p>
+						
+						</div>
+						
+						<div class="returnContent">
+						
+							<p class="returnBookName">归还图书名称<input type="text" id="returnBookName" value="" placeholder="要归还的图书名称" readonly></p>
+							<p class="returnBookAuthor">归还图书作者<input type="text" id="returnBookAuthor" value="" placeholder="要归还的图书作者" readonly></p>
+							<p class="returnBookPrice">归还图书价格<input type="text" id="returnBookPrice" value="" placeholder="要归还的图书价格" readonly></p>
+							<p class="returnBookAmount">归还图书数量<input type="text" id="returnBookAmount" value="" placeholder="要归还的图书数量" readonly></p>
+							<p class="returnBookType">归还图书类型<input type="text" id="returnBookType" value="" placeholder="要归还的图书类型" readonly></p>
+							<p class="returnReaderName">归还者姓名&nbsp;&nbsp;&nbsp;<input type="text" id="returnReaderName" value="" placeholder="要归还的姓名" readonly></p>
+							<p class="returnPhone">归还者手机号<input type="text" id="returnPhone" value="" placeholder="要归还的手机号" readonly></p>
+							<p class="returnMoney">归还者押金&nbsp;&nbsp;&nbsp;<input type="text" id="returnMoney" value="" placeholder="要归还的押金" readonly></p>
+							<p class="returnTime">归还者时间&nbsp;&nbsp;&nbsp;<input type="text" id="returnTime" value="" placeholder="要归还的时间" readonly></p>
+							<span class="returnBook"><button id="confirmReturnBtn">归还图书</button></span>
+						
+						
+						</div>
+							
+					</div>
+				
+				
+				</div>
+				
+				
+				
+				<!--图书流水功能页面 -->
+				<div class="item" id="borrowRecordsModule">
+					
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">借阅流水</p>
+					</div>
+				
+					<div id="bookSysLendWaterIndex">
+					
+						<div class="searchLendWater">
+							<input type="text" id="searchBorrowInput" value="" placeholder="      输入书名或借阅者名模糊查找" />
+							<button id="searchBorrowBtn">搜索</button>
+						</div>
+						<div class="pagination-info" id="pageInfo2Borrow"></div>
+						<table class="bookSysLendTable">
+							<thead>
+								<tr>
+									<th>借阅编号</th>
+									<th>图书名称</th>
+									<th>借阅者名</th>
+									<th>手机号码</th>
+									<th>借阅押金</th>
+									<th>借阅时间</th>
+									<td>操作</td>
+								</tr>
+							</thead>
+							<tbody id="borrowRecordsBody">
+
+							</tbody>
+						</table>
+					
+
+
+						<div class="pagination2" id="pagination2Borrow">
+							<!-- 分页按钮将通过JS动态生成 -->
+						</div>
+
+					</div><!--bookSysSeeIndex END -->
+
+
+				
+				</div>
+				
+				
+				<!--查询用户页面 -->
+				<div class="item" id="adminSysSeeImpl">
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">查询用户</p>
+					</div>
+					
+					<div id="bookSysFindUserIndex">
+						
+						<div class="searchUserSee">
+							<input type="text" id="searchAdmin-input" value="" placeholder="      输入用户名模糊查找" />
+							<button id="searchAdminBtn">搜索</button>
+						</div>
+						<div class="pagination-info" id="pageAdminInfo"></div>
+						
+						<table class="bookSysSeeUserTable">
+							<tr>
+								<th>用户编号</th>
+								<th>用户名称</th>
+							</tr>
+											
+							<tbody id="adminList">
+
+							</tbody>
+						</table>
+						
+
+
+						<div class="pagination" id="pagination3">
+							<!--分页按钮将通过JS动态生成 -->
+						</div>
+
+					</div>
+
+
+				
+				</div>
+				
+				
+				<!--删除用户 -->
+				<div class="item">
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">删除用户</p>
+					</div>
+					
+					<div id="bookSysDeleteUserIndex">
+						
+						<div class="searchUserDelete">
+							<input type="text" id="deleteAdminId" value="" placeholder="     输入用户ID查找" />
+							<button id="searchAdminToDelete">搜索</button>
+						</div>
+						
+						<table class="bookSysDeleteUserTable">
+							<tr>
+								<th>用户编号</th>
+								<th>用户名称</th>
+							</tr>
+											
+							<tbody id="AdminDeleteList">
+
+							</tbody>
+						</table>
+						
+						<span class="deleteUser"><button id="deleteAdminBtn">删除</button></span>
+						
+					</div>
+					
+					
+				</div>
+				
+				
+				<!--此处为新增用户页面，注册用户页面 -->
+				<div class="item">
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">新增用户</p>
+					</div>
+					
+					<div id="bookSysAddUserIndex">
+						
+						<div class="addUserContent">
+							<p class="addUserName">新增账号<input type="text" id="addAdminName" value="" placeholder="新增用户账号"></p>
+							<p class="addUserPassword">账号密码<input type="password" id="addAdminPassword" value="" placeholder="新增用户密码"></p>
+							<p class="addUserPassword">重复密码<input type="password" id="addAdminPasswordRepeat" value="" placeholder="重复用户密码"></p>
+							<span class="addUser"><button id="addAdminBtn">新增账号</button></span>
+						</div>
+						
+					</div>
+					
+				</div>
+				
+				
+				<!--查询读者页面 -->
+				<div class="item">
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">查询读者</p>
+					</div>
+					
+					<div id="bookSysFindReaderIndex">
+						
+						<div class="searchReader">
+							<input type="text" id="searchReader-input" value="" placeholder="      输入读者名模糊查找" />
+							<button id="searchReaderBtn">搜索</button>
+						</div>
+						<div class="pagination-info" id="pageReaderInfo"></div>
+						
+						<table class="bookSysFindReaderTable">
+							<tr>
+								<th>读者编号</th>
+								<th>读者名称</th>
+							</tr>
+											
+							<tbody id="readerList">
+
+							</tbody>
+						</table>
+						
+
+
+						<div class="pagination" id="pagination4">
+<!--							分页按钮将通过js动态生成-->
+						</div>
+						
+						
+					</div>
+					
+				</div>
+				
+				
+				<!--以下为删除读者页面 -->
+				<div class="item">
+					<div class="bookSysAllTop">
+						<p class="bookSysTitleAll">删除读者</p>
+					</div>
+					
+					<div id="bookSysDeleteReaderIndex">
+						
+						<div class="searchReaderDelete">
+							<input type="text" id="deleteReaderId-input" value="" placeholder="      输入读者ID查找" />
+							<button id="searchReaderToDelete">搜索</button>
+						</div>
+						
+						<table class="bookSysDeleteReaderTable">
+							<tr>
+								<th>读者编号</th>
+								<th>读者名称</th>
+							</tr>
+											
+							<tbody id="ReaderDeleteList">
+
+							</tbody>
+						</table>
+						
+						<span class="deleteReader"><button id="deleteReaderBtn">删除读者</button></span>
+						
+					</div>
+					
+				</div>
+				
+				
+				
+
+			</div>
+		</div>
+
+		<!-- //#bookSysSeeImpl > div.bookSysSeeIndex > table > tbody:nth-child(2) > tr:nth-child(1) > td:nth-child(1) -->
+
+
+
+	</body>
+
+
+<!--	<script src="../../../js/page.js"></script>-->
+	<script src="../../../js/axios.js"></script>
+<!--	以下是图书系统的js-->
+	<script src="../../../js/home4BookAndSelect.js"></script>
+<!--	以下是借阅系统的js-->
+	<script src="../../../js/homeLend.js"></script>
+<!--	以下是用户账号增删查的js-->
+	<script src="../../../js/homeUserAdmin.js"></script>
+<!--		以下是读者查删的js-->
+	<script src="../../../js/homeReaderFindAndDelete.js"></script>
+
+	<script src="../../../js/homeWelcomeUser.js"></script>
+
+
+</html>

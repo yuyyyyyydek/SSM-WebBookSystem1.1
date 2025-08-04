@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>天元图书管理系统Web版</title>
+    <link rel="stylesheet" href="css/index.css"/>
+
+</head>
+<body>
+
+<div class="login">
+
+    <div class="title">
+        <h1>天元图书管理系统Web版v1.0</h1>
+    </div>
+
+    <div class="login_in">
+
+        <div class="login_img">
+            <!-- 这里放图片 -->
+            <img src="img/ty.png" alt="ty"/>
+        </div>
+
+        <div class="content">
+            <p class="accountLoginText">账号登录</p>
+
+            <form action="/login" method="post">
+                <p class="account">账号<input type="text" class="" name="username"/><img src="img/user.png" alt="user">
+                </p>
+                <p class="password">密码<input type="password" name="password"/><img src="img/password.png"
+                                                                                     alt="password"/></p>
+                <p class="loginButton">
+                    <input type="radio" name="userType" value="reader" checked
+                           class="radioNormal"/><span class="normal">读者</span>
+                    <input type="radio" name="userType" value="admin" class="radioNormal"/><span
+                        class="admini">用户</span></p>
+                <input type="submit" value="登录" class="submit"/>
+            </form>
+
+        </div>
+
+        <!-- <p class="forgotAndRegister"><span  class="forgotPassword"><a href="#">忘记密码</a></span> -->
+        <span class="register"><a href="/toReaderRegister">读者注册</a></span>
+        </p>
+
+    </div>
+
+
+</div>
+<div class="footer">
+    <p> &copy;版权所有</p>
+</div>
+
+</body>
+<script>
+    document.addEventListener('touchstart', function (event) {
+        if (event.touches.length > 1) {
+            event.preventDefault();
+        }
+    });
+    document.addEventListener('wheel', function (event) {
+        event.preventDefault();
+    }, {passive: false});
+</script>
+
+</html>

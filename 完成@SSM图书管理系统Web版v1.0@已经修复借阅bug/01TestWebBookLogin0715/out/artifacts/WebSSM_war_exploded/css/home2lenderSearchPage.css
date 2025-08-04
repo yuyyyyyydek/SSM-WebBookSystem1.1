@@ -1,0 +1,45 @@
+/*.pagination{*/
+/*    font-size: 20px;*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: center;*/
+/*    margin-top: 20px;*/
+/*    padding: 10px;*/
+/*    width: 65%;*/
+
+/*}*/
+
+.pagination2{
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    width: 65%;
+
+}
+
+
+.goto_page {
+    width: 100px;
+}
+
+.pageFont {
+    font-size: 20px;
+}
+
+/* 修改分页按钮禁用状态的样式 */
+.pagination2 .page-item.disabled .page-link {
+    color: #6c757d; /* 保持文字颜色 */
+    pointer-events: none; /* 禁用点击事件 */
+    background-color: #fff; /* 保持背景色不变 */
+    border-color: #dee2e6; /* 保持边框颜色 */
+    opacity: 0.7; /* 可以稍微降低透明度表示不可用，但不完全禁用 */
+}
+
+/* 确保按钮看起来是可点击的 */
+.pagination2 .page-link {
+    cursor: pointer;
+    color: #007bff;
+}
